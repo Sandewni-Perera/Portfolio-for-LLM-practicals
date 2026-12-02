@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lab 6 - AI Agents
+credentials.json
+token.json
+agent_memory.db
+chroma_db/
