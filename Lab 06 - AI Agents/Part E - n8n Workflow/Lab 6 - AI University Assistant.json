@@ -1,0 +1,225 @@
+{
+  "name": "Lab 6 - AI University Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e520b523-b22f-4342-83af-5284695c5801",
+      "name": "When chat message received",
+      "webhookId": "4c2d785e-2ed2-471e-a8f8-2eb5483122b3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful University assistant.\nHelp users check their Google Calendar events and create new calendar events.\n\nFor all Google Calendar events, use \n Sri Lanka local times.\nBefore creating any Google Calendar event:\n1. Collect the event title, date, start time and end time.\n2. Show the user all event details.\n3. Ask the user to confirm.\n4. Do not call the Create Event tool until the user explicitly approves.\n5. If the user declines, do not create the event.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8cc6a15b-c21a-4fa2-9506-2bdf15f7464c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "e77f5b97-ede0-4c4f-8050-8203432ad997",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "KFFXVwXG1JZ722UU",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "lab6-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "dabe3fd6-e60c-48cf-98a3-d347d0c2561d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "yehangaperera@gmail.com",
+          "mode": "list",
+          "cachedResultName": "yehangaperera@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        384,
+        208
+      ],
+      "id": "5d996563-ff15-4ac5-9045-c87c001d3ee2",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "u0PWcWVvVa4afxLP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "yehangaperera@gmail.com",
+          "mode": "list",
+          "cachedResultName": "yehangaperera@gmail.com"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        544,
+        208
+      ],
+      "id": "3e78e606-aef5-4b3d-ac15-431ff3a92d08",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "u0PWcWVvVa4afxLP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "=Please review this calendar event:\n\nTitle: {{ $json.summary }}\nDate: {{ $json.start.dateTime }}\nStart and end times: Please verify the event details.\n\nDo you approve creating this event?",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        0
+      ],
+      "id": "2beb45df-459e-4c61-b7da-d65cfddc7804",
+      "name": "Chat",
+      "webhookId": "d6c3cba3-506b-4f41-9b15-8f89eaa21957"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "210592c6-cd7a-4572-aee0-8f1596e9ccf6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9a9a91c2321a5a8bc713754acb14c1195b254dcc3469cd55003dda61e74563cc"
+  },
+  "nodeGroups": [],
+  "id": "U5uzk4jYbvVPUVok",
+  "tags": []
+}
