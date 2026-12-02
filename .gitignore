@@ -227,3 +227,6 @@ credentials.json
 token.json
 agent_memory.db
 chroma_db/
+
+desktop.ini
+.DS_Store
