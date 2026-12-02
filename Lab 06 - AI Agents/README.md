@@ -84,12 +84,13 @@ To develop an AI agent capable of locating and utilizing pertinent information f
 
 <h3 align="left">Implementation</h3>
 Three instruments were incorporated into the agent:
-<ul>
-1.Calculator Utility: Manages mathematical functions and computations.
-2.Memory Search Tool: Retrieves data saved from past interactions.
-3.RAG Search Tool: Fetches pertinent information from the document repository.
-  
+<ol>
+<li>1.Calculator Utility: Manages mathematical functions and computations.</li>
+<li>2.Memory Search Tool: Retrieves data saved from past interactions.</li>
+<li>3.RAG Search Tool: Fetches pertinent information from the document repository.</li>
+</ol>
 The RAG execution encompassed these technologies:
+<ul>
 <li>PyPDFLoader: Utilized for retrieving information from PDF files.</li>
 <li>RecursiveCharacterTextSplitter: Segments extracted text into smaller parts.</li>
 <li>Hugging Face Sentence Transformers: Produces embeddings for document material.</li>
