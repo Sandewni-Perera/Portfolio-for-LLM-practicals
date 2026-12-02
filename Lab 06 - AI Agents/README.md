@@ -74,7 +74,7 @@ The memory-capable agent was created utilizing SQLite. The execution included:
 <li>Creating a memory retrieval feature.</li>
 <li>Linking the tools to the Ollama language model.</li>
 <li>Allowing the agent to access saved information when answering subsequent inquiries.</li>
-
+</ul>
 <h3 align="left">Results</h3>
 The agent was evaluated by sharing personal details in one conversation and requesting the same details in a later interaction. It effectively accessed the information that was saved earlier.
 
