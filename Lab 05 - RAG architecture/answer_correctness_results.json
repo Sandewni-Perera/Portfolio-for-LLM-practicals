@@ -1,0 +1,153 @@
+{
+    "evaluation_method": "LLM-as-a-judge",
+    "judge_model": "llama3.2:3b",
+    "scoring_scale": [
+        0,
+        0.5,
+        1
+    ],
+    "basic_rag": {
+        "system": "Basic RAG",
+        "average_correctness": 0.6875,
+        "evaluated_questions": 8,
+        "total_questions": 8,
+        "details": [
+            {
+                "id": 1,
+                "question": "What is the objective of Lab sheet 1?",
+                "reference_answer": "Practice Basic NLP tasks.",
+                "generated_answer": "The objective of Lab sheet 1 is to \"Practice Basic NLP tasks\".",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference."
+            },
+            {
+                "id": 2,
+                "question": "Which dataset is used for the sentiment analysis practical?",
+                "reference_answer": "The sentiment labelled sentences dataset from the UCI Machine Learning Repository.",
+                "generated_answer": "The dataset used for the sentiment analysis practical is the Sentiment Labelled Sentences dataset, which can be downloaded from https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences.",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference, including the name of the dataset and its location, which matches the reference answer."
+            },
+            {
+                "id": 3,
+                "question": "What machine learning models are suggested in Lab sheet 1?",
+                "reference_answer": "Support Vector Machine (SVM), Logistic Regression, and other machine learning models.",
+                "generated_answer": "According to the context, the machine learning models suggested in Lab sheet 1 for Sentiment Analysis are:\n\n1. SVM (Support Vector Machine)\n2. Logistic Regression\n\nThese models are mentioned in step 6 of the lab sheet, where it is stated: \"6. Train a ML model (SVM, Logistic Regression etc...)\"",
+                "score": 0.5,
+                "reason": "The generated answer is partially correct, as it mentions SVM and Logistic Regression, but it is missing other machine learning models suggested in the reference answer."
+            },
+            {
+                "id": 4,
+                "question": "What dataset is used to develop the Tiny Transformer Language Model?",
+                "reference_answer": "The roneneldan/TinyStories dataset from Hugging Face.",
+                "generated_answer": "The dataset used to develop the Tiny Transformer Language Model is the roneneldan/TinyStories dataset from Hugging Face.",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference, including the dataset name and its source."
+            },
+            {
+                "id": 5,
+                "question": "How is the training data prepared for the Tiny Transformer?",
+                "reference_answer": "Create input sequences and corresponding target sequences for next-token prediction.",
+                "generated_answer": "The context does not provide information on how the training data is prepared for the Tiny Transformer. The context only provides information on the overall process of developing a Tiny Transformer language model, but it does not specifically address the preparation of the training data.",
+                "score": 0.0,
+                "reason": "The generated answer is partially correct, as it mentions that the context does not provide information on how the training data is prepared for the Tiny Transformer. However, it does not provide any information on how the training data is prepared, which is an essential piece of information. The answer is missing important information and is therefore considered incorrect."
+            },
+            {
+                "id": 6,
+                "question": "How is the Tiny Transformer model evaluated?",
+                "reference_answer": "Calculate validation loss and perplexity to assess next-token prediction performance.",
+                "generated_answer": "According to the context, the Tiny Transformer model is evaluated in the following steps:\n\n1. Record training and validation loss across epochs and plot the loss curves (step 7).\n2. Calculate validation loss and perplexity to assess how well the model predicts the next token (step 8).\n3. Optionally, observe differences between positive and negative reviews (step 11).\n\nThese steps provide a comprehensive evaluation of the model's performance, including its ability to predict the next token, its loss and perplexity, and its ability to distinguish between positive and negative reviews.",
+                "score": 1.0,
+                "reason": "The generated answer contains all the essential information from the reference answer, including the steps for evaluating the Tiny Transformer model's performance, which are accurately described."
+            },
+            {
+                "id": 7,
+                "question": "What training information should be recorded?",
+                "reference_answer": "Training and validation loss across epochs, with loss curves plotted.",
+                "generated_answer": "According to the context, the training information that should be recorded is:\n\n* Training loss\n* Validation loss\n* Perplexity\n\nThese metrics are mentioned in step 7 of the context, which states: \"Record training and validation loss across epochs and plot the loss curves.\"",
+                "score": 0.0,
+                "reason": "The generated answer is partially correct, but it includes additional information (perplexity) that is not mentioned in the reference answer."
+            },
+            {
+                "id": 8,
+                "question": "What can the trained Tiny Transformer generate?",
+                "reference_answer": "Stories generated from a starting prompt, such as Once upon a time.",
+                "generated_answer": "According to the context, the trained Tiny Transformer can generate text using a starting prompt, such as \"Once upon a time\".",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference, specifically that the Tiny Transformer can generate stories from a starting prompt like 'Once upon a time'."
+            }
+        ]
+    },
+    "hybrid_rag": {
+        "system": "Hybrid RAG with Reranking",
+        "average_correctness": 0.8333333333333334,
+        "evaluated_questions": 6,
+        "total_questions": 8,
+        "details": [
+            {
+                "id": 1,
+                "question": "What is the objective of Lab sheet 1?",
+                "reference_answer": "Practice Basic NLP tasks.",
+                "generated_answer": "The objective of Lab sheet 1 is to \"Practice Basic NLP tasks\".",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference."
+            },
+            {
+                "id": 2,
+                "question": "Which dataset is used for the sentiment analysis practical?",
+                "reference_answer": "The sentiment labelled sentences dataset from the UCI Machine Learning Repository.",
+                "generated_answer": "The dataset used for the sentiment analysis practical is the Sentiment Labelled Sentences dataset, which can be downloaded from https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences.",
+                "score": null,
+                "reason": "Evaluation parsing failed."
+            },
+            {
+                "id": 3,
+                "question": "What machine learning models are suggested in Lab sheet 1?",
+                "reference_answer": "Support Vector Machine (SVM), Logistic Regression, and other machine learning models.",
+                "generated_answer": "The machine learning models suggested in the lab sheet are:\n\n1. SVM (Support Vector Machine)\n2. Logistic Regression\n\nThese models are mentioned in task 6 of the lab sheet, where it is stated: \"Train a ML model (SVM, Logistic Regression etc...)\"",
+                "score": 0.5,
+                "reason": "The generated answer is partially correct, as it mentions SVM and Logistic Regression, but it is missing other machine learning models suggested in the lab sheet."
+            },
+            {
+                "id": 4,
+                "question": "What dataset is used to develop the Tiny Transformer Language Model?",
+                "reference_answer": "The roneneldan/TinyStories dataset from Hugging Face.",
+                "generated_answer": "The dataset used to develop the Tiny Transformer Language Model is the roneneldan/TinyStories dataset from Hugging Face.",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference, including the dataset name and its source."
+            },
+            {
+                "id": 5,
+                "question": "How is the training data prepared for the Tiny Transformer?",
+                "reference_answer": "Create input sequences and corresponding target sequences for next-token prediction.",
+                "generated_answer": "According to the context, the training data is prepared for the Tiny Transformer by:\n\n1. Selecting a small subset of stories from the roneneldan/TinyStories dataset.\n2. Tokenizing the text at the character level or using a tokenizer.\n3. Creating input sequences and corresponding target sequences for next-token prediction.\n\nThis is mentioned in step 3 of the context, which is \"Preparing training data\".",
+                "score": 1.0,
+                "reason": "The generated answer contains all the essential information from the reference answer, including selecting a small subset of stories, tokenizing the text, and creating input sequences for next-token prediction."
+            },
+            {
+                "id": 6,
+                "question": "How is the Tiny Transformer model evaluated?",
+                "reference_answer": "Calculate validation loss and perplexity to assess next-token prediction performance.",
+                "generated_answer": "According to the context, the Tiny Transformer model is evaluated in step 8, which states: \"8. Evaluate the model Calculate validation loss and perplexity to assess how well the model predicts the next token.\"",
+                "score": null,
+                "reason": "Evaluation parsing failed."
+            },
+            {
+                "id": 7,
+                "question": "What training information should be recorded?",
+                "reference_answer": "Training and validation loss across epochs, with loss curves plotted.",
+                "generated_answer": "According to the context, the training information that should be recorded is:\n\n* Training and validation loss across epochs\n* Loss curves\n\nThis is mentioned in point 6 of the context, which states: \"Record training and validation loss across epochs and plot the loss curves.\"",
+                "score": 0.5,
+                "reason": "The generated answer is partially correct. It includes the essential information from the reference, but it also includes additional information ('loss curves') that is not explicitly mentioned in the reference."
+            },
+            {
+                "id": 8,
+                "question": "What can the trained Tiny Transformer generate?",
+                "reference_answer": "Stories generated from a starting prompt, such as Once upon a time.",
+                "generated_answer": "According to the context, the trained Tiny Transformer can generate text using the trained model. Specifically, it can provide a starting prompt, such as \"Once upon a time\", and generate text using the trained Transformer.",
+                "score": 1.0,
+                "reason": "The generated answer contains the essential information from the reference, including the starting prompt and the ability to generate text."
+            }
+        ]
+    }
+}
