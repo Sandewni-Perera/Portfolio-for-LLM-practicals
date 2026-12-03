@@ -329,9 +329,6 @@ In comparison to the Basic RAG implementation, the experimental outcomes demonst
 The results show that merging various retrieval methods and implementing reranking enhances the effectiveness of a document-driven university question-answering system.
 
 <h2 align="left">13.Future improvements</h2>
-
-<h2>🚀 10. Future Improvements</h2>
-
 <p>Several improvements could be explored to further enhance the application's performance, reliability, and functionality:</p>
 
 <ul>
